@@ -1,0 +1,34 @@
+{
+  "id": "001-five-monster-zones",
+  "description": "Standard five-zone rules. Each player may Normal Summon once per turn. The Main Deck must contain 40 to 60 cards.",
+  "version": 1,
+  "zones": {
+    "monster": {
+      "slots": 5
+    },
+    "spellTrap": {
+      "slots": 5
+    }
+  },
+  "handLimit": 6,
+  "normalSummon": {
+    "perTurn": 1
+  },
+  "turn": {
+    "phases": ["draw", "standby", "main1", "battle", "main2", "end"],
+    "firstTurn": { "skippedPhases": ["battle", "main2"] },
+    "draw": { "phase": "draw", "cardsPerTurn": 1, "startingPlayerDrawsOnFirstTurn": false },
+    "endTurn": { "allowedFrom": ["main1"], "destination": "end" }
+  },
+  "deck": {
+    "main": {
+      "minCards": 40,
+      "maxCards": 60
+    },
+    "extra": {
+      "minCards": 0,
+      "maxCards": 15
+    },
+    "initialHandSize": 5
+  }
+}
